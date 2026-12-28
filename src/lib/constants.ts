@@ -50,7 +50,7 @@ export const SHOP_DETAILS = {
 
 export const SITE_CONFIG = {
   name: "NetGuru",
-  fullName: `${SHOP_DETAILS.hindiName} (${SHOP_DETAILS.englishName})`,
+  fullName: SHOP_DETAILS.englishName,
   tagline: SHOP_DETAILS.tagline,
   description: SHOP_DETAILS.tagline,
   siteUrl: normalizeBaseUrl(envSiteUrl, "http://localhost:5173"),
