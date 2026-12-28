@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="320" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171715" />
+      <stop offset="100%" stop-color="#0a0a09" />
+    </linearGradient>
+    <linearGradient id="ngBody" x1="56" y1="88" x2="256" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6f5f2" />
+      <stop offset="100%" stop-color="#c9c6be" />
+    </linearGradient>
+    <linearGradient id="coral" x1="94" y1="138" x2="234" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1601f" />
+      <stop offset="55%" stop-color="#ff8552" />
+      <stop offset="100%" stop-color="#ffb169" />
+    </linearGradient>
+  </defs>
+
+  <rect width="320" height="320" rx="76" fill="url(#bg)" />
+  <rect x="4" y="4" width="312" height="312" rx="72" stroke="#ffffff" stroke-opacity="0.12" stroke-width="8" />
+
+  <g transform="translate(-8, 6) scale(1.06)">
+    <path
+      d="M92 98 C98 92 106 94 111 101 L188 226 L186 244 L158 244 C151 244 145 240 141 234 L88 148 L92 98 Z"
+      fill="url(#ngBody)"
+    />
+    <path
+      d="M58 102 C58 95.4 63.4 90 70 90 H90 C96.6 90 102 95.4 102 102 V232 C102 238.6 96.6 244 90 244 H70 C63.4 244 58 238.6 58 232 V102 Z"
+      fill="url(#ngBody)"
+    />
+    <path
+      d="M196 105 C158 106 132 135 133 176 C134 218 164 247 204 245 C242 243 267 216 264 182 C262 158 242 143 218 146 C194 149 178 166 180 187 C182 205 198 216 214 211 C206 208 200 198 203 188 C206 177 218 172 229 177 C242 183 245 199 236 213 C226 227 206 232 186 226 C160 218 147 194 149 167 C151 138 174 117 206 118 C233 119 253 135 256 158 C262 143 259 125 245 114 C232 104 215 104 196 105 Z"
+      fill="url(#ngBody)"
+    />
+    <path
+      d="M202 145 C208 144 215 147 218 152 C212 154 205 152 202 145 Z"
+      fill="#f1601f"
+    />
+    <path
+      d="M99 138 C114 166 135 196 168 214 C175 218 182 221 190 223 C172 224 152 217 134 204 C117 191 106 172 99 150 V138 Z"
+      fill="url(#coral)"
+    />
+    <path
+      d="M148 97 C157 79 178 72 201 69 C216 67 227 59 234 49 C237 62 233 77 223 87 C235 93 246 105 253 121 C237 105 216 97 194 95 C177 94 160 94 148 97 Z"
+      fill="url(#coral)"
+    />
+  </g>
+</svg>

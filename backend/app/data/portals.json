@@ -1,0 +1,286 @@
+{
+  "categories": [
+    {
+      "slug": "state-e-governance-mp-online",
+      "name": "State e-Governance & MP Online",
+      "display_order": 1
+    },
+    {
+      "slug": "state-recruitment",
+      "name": "State Recruitment",
+      "display_order": 2
+    },
+    {
+      "slug": "central-government-recruitment",
+      "name": "Central Government Recruitment",
+      "display_order": 3
+    },
+    {
+      "slug": "entrance-examinations",
+      "name": "Entrance Examinations",
+      "display_order": 4
+    },
+    {
+      "slug": "railway-recruitment",
+      "name": "Railway Recruitment",
+      "display_order": 5
+    },
+    {
+      "slug": "banking-examinations",
+      "name": "Banking Examinations",
+      "display_order": 6
+    },
+    {
+      "slug": "university-college-admissions",
+      "name": "University & College Admissions",
+      "display_order": 7
+    },
+    {
+      "slug": "scholarship-portals",
+      "name": "Scholarship Portals",
+      "display_order": 8
+    }
+  ],
+  "portals": [
+    {
+      "id": "portal-mp-online",
+      "name": "MPOnline Limited Official Portal",
+      "short_name": "MP Online",
+      "category": "State e-Governance & MP Online",
+      "category_slug": "state-e-governance-mp-online",
+      "official_url": "https://mponline.gov.in",
+      "authority": "Government of Madhya Pradesh & TCS JV",
+      "description": "Official Madhya Pradesh citizen service delivery, university services, and state form submission portal.",
+      "is_verified": true,
+      "display_order": 1
+    },
+    {
+      "id": "portal-mpesb",
+      "name": "Madhya Pradesh Employees Selection Board",
+      "short_name": "MPESB",
+      "category": "State Recruitment",
+      "category_slug": "state-recruitment",
+      "official_url": "https://esb.mp.gov.in/",
+      "authority": "Government of Madhya Pradesh",
+      "description": "Official portal for Madhya Pradesh state recruitment tests, entrance exams, admit cards, and results.",
+      "is_verified": true,
+      "display_order": 2
+    },
+    {
+      "id": "portal-mppsc",
+      "name": "Madhya Pradesh Public Service Commission",
+      "short_name": "MPPSC",
+      "category": "State Recruitment",
+      "category_slug": "state-recruitment",
+      "official_url": "https://mppsc.mp.gov.in",
+      "authority": "MPPSC, Government of Madhya Pradesh",
+      "description": "Official portal for Madhya Pradesh State Service, Engineering Service, and state gazetted recruitment notices.",
+      "is_verified": true,
+      "display_order": 3
+    },
+    {
+      "id": "portal-ssc",
+      "name": "Staff Selection Commission",
+      "short_name": "SSC",
+      "category": "Central Government Recruitment",
+      "category_slug": "central-government-recruitment",
+      "official_url": "https://ssc.gov.in",
+      "authority": "Government of India",
+      "description": "Official SSC portal for One Time Registration (OTR), CGL, CHSL, MTS, GD, and central recruitment notifications.",
+      "is_verified": true,
+      "display_order": 4
+    },
+    {
+      "id": "portal-upsc",
+      "name": "Union Public Service Commission",
+      "short_name": "UPSC",
+      "category": "Central Government Recruitment",
+      "category_slug": "central-government-recruitment",
+      "official_url": "https://www.upsc.gov.in",
+      "authority": "Union Public Service Commission, India",
+      "description": "Official UPSC website for Civil Services, NDA, CDS, IES, and central recruitment examinations.",
+      "is_verified": true,
+      "display_order": 5
+    },
+    {
+      "id": "portal-upsc-online",
+      "name": "UPSC Online Application Portal",
+      "short_name": "UPSC Online",
+      "category": "Central Government Recruitment",
+      "category_slug": "central-government-recruitment",
+      "official_url": "https://upsconline.nic.in",
+      "authority": "Union Public Service Commission, India",
+      "description": "Dedicated UPSC online registration, application form submission, and e-admit card portal.",
+      "is_verified": true,
+      "display_order": 6
+    },
+    {
+      "id": "portal-nta",
+      "name": "National Testing Agency",
+      "short_name": "NTA",
+      "category": "Entrance Examinations",
+      "category_slug": "entrance-examinations",
+      "official_url": "https://nta.ac.in",
+      "authority": "Ministry of Education, Government of India",
+      "description": "Central portal for national higher education entrance examinations and public testing notices.",
+      "is_verified": true,
+      "display_order": 7
+    },
+    {
+      "id": "portal-jee-main",
+      "name": "JEE (Main) Official Portal",
+      "short_name": "JEE Main",
+      "category": "Entrance Examinations",
+      "category_slug": "entrance-examinations",
+      "official_url": "https://jeemain.nta.nic.in",
+      "authority": "National Testing Agency (NTA)",
+      "description": "Official NTA portal for Joint Entrance Examination (Main) registration, information bulletins, and scorecards.",
+      "is_verified": true,
+      "display_order": 8
+    },
+    {
+      "id": "portal-neet-ug",
+      "name": "NEET (UG) Official Portal",
+      "short_name": "NEET UG",
+      "category": "Entrance Examinations",
+      "category_slug": "entrance-examinations",
+      "official_url": "https://neet.nta.nic.in",
+      "authority": "National Testing Agency (NTA)",
+      "description": "Official NTA portal for National Eligibility cum Entrance Test (UG) applications and results.",
+      "is_verified": true,
+      "display_order": 9
+    },
+    {
+      "id": "portal-cuet",
+      "name": "CUET Official Portal",
+      "short_name": "CUET",
+      "category": "Entrance Examinations",
+      "category_slug": "entrance-examinations",
+      "official_url": "https://cuet.nta.nic.in/",
+      "authority": "National Testing Agency (NTA)",
+      "description": "Official NTA portal for Common University Entrance Test registrations and participating university lists.",
+      "is_verified": true,
+      "display_order": 10
+    },
+    {
+      "id": "portal-rrb-apply",
+      "name": "Railway Recruitment Board Online Application Portal",
+      "short_name": "RRB Apply",
+      "category": "Railway Recruitment",
+      "category_slug": "railway-recruitment",
+      "official_url": "https://www.rrbapply.gov.in",
+      "authority": "Ministry of Railways, Government of India",
+      "description": "Unified Railway Recruitment Board portal for CEN online registration and application submissions.",
+      "is_verified": true,
+      "display_order": 11
+    },
+    {
+      "id": "portal-rrb-cdg",
+      "name": "Railway Recruitment Board Chandigarh",
+      "short_name": "RRB Chandigarh",
+      "category": "Railway Recruitment",
+      "category_slug": "railway-recruitment",
+      "official_url": "https://www.rrbcdg.gov.in",
+      "authority": "Ministry of Railways, Government of India",
+      "description": "Official RRB Chandigarh portal publishing centralized railway recruitment notices, results, and links.",
+      "is_verified": true,
+      "display_order": 12
+    },
+    {
+      "id": "portal-ibps",
+      "name": "Institute of Banking Personnel Selection",
+      "short_name": "IBPS",
+      "category": "Banking Examinations",
+      "category_slug": "banking-examinations",
+      "official_url": "https://www.ibps.in",
+      "authority": "IBPS",
+      "description": "Official portal for IBPS PO, Clerk, SO, and Regional Rural Bank (RRB) recruitment examinations.",
+      "is_verified": true,
+      "display_order": 13
+    },
+    {
+      "id": "portal-sbi-careers",
+      "name": "State Bank of India Careers",
+      "short_name": "SBI Careers",
+      "category": "Banking Examinations",
+      "category_slug": "banking-examinations",
+      "official_url": "https://sbi.bank.in/web/careers/current-openings",
+      "authority": "State Bank of India",
+      "description": "Official SBI careers portal listing active PO, Clerk (Junior Associate), and Specialist Officer openings.",
+      "is_verified": true,
+      "display_order": 14
+    },
+    {
+      "id": "portal-mp-epravesh",
+      "name": "MP Higher Education e-Pravesh Portal",
+      "short_name": "MP e-Pravesh",
+      "category": "University & College Admissions",
+      "category_slug": "university-college-admissions",
+      "official_url": "https://epravesh.highereducation.mp.gov.in/",
+      "authority": "Department of Higher Education, Govt. of MP",
+      "description": "Official Madhya Pradesh centralized online college admission and counseling portal for UG and PG courses.",
+      "is_verified": true,
+      "display_order": 15
+    },
+    {
+      "id": "portal-samarth",
+      "name": "Samarth eGov University Admission Suite",
+      "short_name": "Samarth eGov",
+      "category": "University & College Admissions",
+      "category_slug": "university-college-admissions",
+      "official_url": "https://samarth.edu.in/",
+      "authority": "Ministry of Education, Government of India",
+      "description": "Official Samarth eGov platform supporting central and state university admissions and academic portals.",
+      "is_verified": true,
+      "display_order": 16
+    },
+    {
+      "id": "portal-rgpv",
+      "name": "Rajiv Gandhi Proudyogiki Vishwavidyalaya",
+      "short_name": "RGPV Bhopal",
+      "category": "University & College Admissions",
+      "category_slug": "university-college-admissions",
+      "official_url": "https://www.rgpv.ac.in",
+      "authority": "RGPV, State Technological University of MP",
+      "description": "Official university portal for engineering, pharmacy, and technical student enrollment, exam forms, and results.",
+      "is_verified": true,
+      "display_order": 17
+    },
+    {
+      "id": "portal-bu-bhopal",
+      "name": "Barkatullah University, Bhopal",
+      "short_name": "BU Bhopal",
+      "category": "University & College Admissions",
+      "category_slug": "university-college-admissions",
+      "official_url": "https://www.bubhopal.ac.in",
+      "authority": "Barkatullah University, Government of MP",
+      "description": "Official university website for admissions, exam notifications, syllabi, and student services.",
+      "is_verified": true,
+      "display_order": 18
+    },
+    {
+      "id": "portal-nsp",
+      "name": "National Scholarship Portal",
+      "short_name": "NSP",
+      "category": "Scholarship Portals",
+      "category_slug": "scholarship-portals",
+      "official_url": "https://scholarships.gov.in",
+      "authority": "Government of India",
+      "description": "Official central scholarship portal for Pre-Matric, Post-Matric, and Merit-cum-Means central schemes.",
+      "is_verified": true,
+      "display_order": 19
+    },
+    {
+      "id": "portal-mp-scholarship",
+      "name": "MP Tribal & State Scholarship Portal (MPTAAS)",
+      "short_name": "MP MPTAAS Scholarship",
+      "category": "Scholarship Portals",
+      "category_slug": "scholarship-portals",
+      "official_url": "https://www.tribal.mp.gov.in/MPTAAS",
+      "authority": "Government of Madhya Pradesh",
+      "description": "Official Madhya Pradesh MPTAAS portal for SC, ST, OBC post-matric scholarships and Awas Sahayata schemes.",
+      "is_verified": true,
+      "display_order": 20
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "categories": [
+    {
+      "slug": "mp-online-services",
+      "name": "MP Online Services",
+      "description": "Authorized MP Online kiosk services including certificates, bill payments, and state citizen applications.",
+      "display_order": 1
+    },
+    {
+      "slug": "government-job-forms",
+      "name": "Government Job Forms",
+      "description": "Accurate online form filling, photo/signature formatting, and fee submission assistance for state and central recruitment.",
+      "display_order": 2
+    },
+    {
+      "slug": "entrance-examination-forms",
+      "name": "Entrance Examination Forms",
+      "description": "Registration, document upload, and admit card assistance for national and state entrance tests.",
+      "display_order": 3
+    },
+    {
+      "slug": "college-admissions",
+      "name": "College Admissions",
+      "description": "MP e-Pravesh counseling registration, choice filling, and college admission verification support.",
+      "display_order": 4
+    },
+    {
+      "slug": "scholarship-services",
+      "name": "Scholarship Services",
+      "description": "Central and Madhya Pradesh state scholarship applications, renewals, and e-KYC guidance.",
+      "display_order": 5
+    },
+    {
+      "slug": "university-registrations",
+      "name": "University Registrations",
+      "description": "University enrollment, exam form submission, migration, and degree portal services.",
+      "display_order": 6
+    },
+    {
+      "slug": "other-digital-services",
+      "name": "Other Digital Services",
+      "description": "Essential citizen documentation, PAN/passport application assistance, resume printing, and scanning services.",
+      "display_order": 7
+    }
+  ],
+  "services": [
+    {
+      "id": "srv-mp-domicile-income",
+      "name": "MP Domicile & Income Certificate Application",
+      "category": "MP Online Services",
+      "category_slug": "mp-online-services",
+      "description": "Online application and status tracking support for Madhya Pradesh domicile, income, and caste certificates via MP Online.",
+      "icon": "file-check-2",
+      "is_active": true,
+      "display_order": 1
+    },
+    {
+      "id": "srv-mp-citizen-services",
+      "name": "MP Online Citizen & Utility Services",
+      "category": "MP Online Services",
+      "category_slug": "mp-online-services",
+      "description": "Assistance with electricity bill payments, municipal applications, and state e-governance portal submissions.",
+      "icon": "landmark",
+      "is_active": true,
+      "display_order": 2
+    },
+    {
+      "id": "srv-mpesb-mppsc-forms",
+      "name": "MPESB & MPPSC Recruitment Forms",
+      "category": "Government Job Forms",
+      "category_slug": "government-job-forms",
+      "description": "Profile registration and online application assistance for MPESB and MPPSC state recruitment examinations.",
+      "icon": "briefcase",
+      "is_active": true,
+      "display_order": 3
+    },
+    {
+      "id": "srv-ssc-upsc-forms",
+      "name": "SSC & UPSC Online Applications",
+      "category": "Government Job Forms",
+      "category_slug": "government-job-forms",
+      "description": "OTR registration, form verification, and specification-compliant photo/signature uploads for SSC and UPSC.",
+      "icon": "shield-check",
+      "is_active": true,
+      "display_order": 4
+    },
+    {
+      "id": "srv-rrb-banking-forms",
+      "name": "Railway (RRB) & Banking Job Forms",
+      "category": "Government Job Forms",
+      "category_slug": "government-job-forms",
+      "description": "Application support for Indian Railways RRB, IBPS, and SBI recruitment notifications.",
+      "icon": "building-2",
+      "is_active": true,
+      "display_order": 5
+    },
+    {
+      "id": "srv-jee-neet-forms",
+      "name": "JEE Main & NEET UG Registration",
+      "category": "Entrance Examination Forms",
+      "category_slug": "entrance-examination-forms",
+      "description": "Complete NTA form submission support, category certificate formatting, and admit card printing for JEE Main and NEET UG.",
+      "icon": "graduation-cap",
+      "is_active": true,
+      "display_order": 6
+    },
+    {
+      "id": "srv-cuet-entrance-forms",
+      "name": "CUET UG / PG Entrance Registration",
+      "category": "Entrance Examination Forms",
+      "category_slug": "entrance-examination-forms",
+      "description": "Subject mapping, university selection, and NTA CUET application submission assistance.",
+      "icon": "book-open-check",
+      "is_active": true,
+      "display_order": 7
+    },
+    {
+      "id": "srv-epravesh-admissions",
+      "name": "MP e-Pravesh College Counseling",
+      "category": "College Admissions",
+      "category_slug": "college-admissions",
+      "description": "Undergraduate and postgraduate college admission registration, choice filling, and allotment letter printing on MP e-Pravesh.",
+      "icon": "school",
+      "is_active": true,
+      "display_order": 8
+    },
+    {
+      "id": "srv-technical-counseling",
+      "name": "Technical & Professional Course Counseling",
+      "category": "College Admissions",
+      "category_slug": "college-admissions",
+      "description": "DTE MP and university-level counseling registration and document verification guidance.",
+      "icon": "compass",
+      "is_active": true,
+      "display_order": 9
+    },
+    {
+      "id": "srv-mp-scholarship",
+      "name": "MP Scholarship Portal 2.0 Applications",
+      "category": "Scholarship Services",
+      "category_slug": "scholarship-services",
+      "description": "Fresh and renewal scholarship submissions for Post-Matric, Gaon Ki Beti, and Pratibha Kiran schemes.",
+      "icon": "award",
+      "is_active": true,
+      "display_order": 10
+    },
+    {
+      "id": "srv-nsp-scholarship",
+      "name": "National Scholarship Portal (NSP) Support",
+      "category": "Scholarship Services",
+      "category_slug": "scholarship-services",
+      "description": "Central sector scholarship registration, OTR setup, and institute verification printouts on NSP.",
+      "icon": "badge-check",
+      "is_active": true,
+      "display_order": 11
+    },
+    {
+      "id": "srv-rgpv-bu-exam-forms",
+      "name": "University Enrollment & Exam Forms",
+      "category": "University Registrations",
+      "category_slug": "university-registrations",
+      "description": "Enrollment, semester exam form submission, and revaluation applications for RGPV, Barkatullah University, and Samarth portals.",
+      "icon": "library",
+      "is_active": true,
+      "display_order": 12
+    },
+    {
+      "id": "srv-migration-provisional",
+      "name": "Migration & Degree Portal Applications",
+      "category": "University Registrations",
+      "category_slug": "university-registrations",
+      "description": "Online applications for university migration certificates, transcripts, and provisional degrees.",
+      "icon": "scroll-text",
+      "is_active": true,
+      "display_order": 13
+    },
+    {
+      "id": "srv-pan-passport-assistance",
+      "name": "PAN Card & Passport Seva Assistance",
+      "category": "Other Digital Services",
+      "category_slug": "other-digital-services",
+      "description": "Online appointment booking and application assistance for new PAN cards, corrections, and Passport Seva.",
+      "icon": "id-card",
+      "is_active": true,
+      "display_order": 14
+    },
+    {
+      "id": "srv-printing-scanning",
+      "name": "Document Scanning, PDF & Print Services",
+      "category": "Other Digital Services",
+      "category_slug": "other-digital-services",
+      "description": "High-resolution document scanning, portal-specific KB/DPI resizing, resume formatting, and color printing.",
+      "icon": "printer",
+      "is_active": true,
+      "display_order": 15
+    }
+  ]
+}

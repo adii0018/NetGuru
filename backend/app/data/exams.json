@@ -1,0 +1,185 @@
+{
+  "categories": [
+    {
+      "slug": "engineering-entrance",
+      "name": "Engineering Entrance",
+      "display_order": 1
+    },
+    {
+      "slug": "medical-entrance",
+      "name": "Medical Entrance",
+      "display_order": 2
+    },
+    {
+      "slug": "government-recruitment",
+      "name": "Government Recruitment",
+      "display_order": 3
+    },
+    {
+      "slug": "banking",
+      "name": "Banking",
+      "display_order": 4
+    },
+    {
+      "slug": "university-entrance",
+      "name": "University Entrance",
+      "display_order": 5
+    }
+  ],
+  "exams": [
+    {
+      "id": "exam-jee-main",
+      "name": "Joint Entrance Examination (Main)",
+      "short_name": "JEE Main",
+      "category": "Engineering Entrance",
+      "category_slug": "engineering-entrance",
+      "conducting_body": "National Testing Agency (NTA)",
+      "level": "National",
+      "description": "National-level engineering entrance test for B.E./B.Tech, B.Arch, and B.Planning admissions to NITs, IIITs, CFTIs, and qualifying stage for JEE Advanced.",
+      "official_portal_url": "https://jeemain.nta.nic.in",
+      "schedule_note": "Refer to the official NTA JEE Main portal for verified cycle notifications, registration windows, and admit card dates.",
+      "is_active": true,
+      "display_order": 1
+    },
+    {
+      "id": "exam-neet-ug",
+      "name": "National Eligibility cum Entrance Test (UG)",
+      "short_name": "NEET UG",
+      "category": "Medical Entrance",
+      "category_slug": "medical-entrance",
+      "conducting_body": "National Testing Agency (NTA)",
+      "level": "National",
+      "description": "National entrance examination for undergraduate medical, dental, AYUSH, and allied health science admissions across India.",
+      "official_portal_url": "https://neet.nta.nic.in",
+      "schedule_note": "Refer to the official NTA NEET UG portal for verified information bulletins, application schedules, and exam dates.",
+      "is_active": true,
+      "display_order": 2
+    },
+    {
+      "id": "exam-upsc-cse",
+      "name": "UPSC Civil Services Examination",
+      "short_name": "UPSC CSE",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Union Public Service Commission (UPSC)",
+      "level": "National",
+      "description": "All-India competitive recruitment examination for IAS, IPS, IFS, and Central Civil Services conducted in Preliminary, Mains, and Interview stages.",
+      "official_portal_url": "https://www.upsc.gov.in",
+      "schedule_note": "Refer to the official UPSC website and examination calendar for verified notification and application dates.",
+      "is_active": true,
+      "display_order": 3
+    },
+    {
+      "id": "exam-ssc-cgl",
+      "name": "SSC Combined Graduate Level Examination",
+      "short_name": "SSC CGL",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Staff Selection Commission (SSC)",
+      "level": "National",
+      "description": "National recruitment examination for Group B and Group C posts across central ministries, departments, and government organizations.",
+      "official_portal_url": "https://ssc.gov.in",
+      "schedule_note": "Refer to the official SSC portal for verified exam calendars, OTR instructions, and recruitment notifications.",
+      "is_active": true,
+      "display_order": 4
+    },
+    {
+      "id": "exam-ssc-chsl",
+      "name": "SSC Combined Higher Secondary (10+2) Level",
+      "short_name": "SSC CHSL",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Staff Selection Commission (SSC)",
+      "level": "National",
+      "description": "Recruitment examination for Lower Division Clerk (LDC), Junior Secretariat Assistant (JSA), and Data Entry Operator (DEO) posts.",
+      "official_portal_url": "https://ssc.gov.in",
+      "schedule_note": "Refer to the official SSC portal for verified notification releases and application windows.",
+      "is_active": true,
+      "display_order": 5
+    },
+    {
+      "id": "exam-mpesb-recruitment",
+      "name": "MPESB State Recruitment Examinations",
+      "short_name": "MPESB Exams",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Madhya Pradesh Employees Selection Board (MPESB)",
+      "level": "State",
+      "description": "Madhya Pradesh state recruitment tests including Group-2, Group-4, Police Constable, Patwari, and Teacher Eligibility Tests.",
+      "official_portal_url": "https://esb.mp.gov.in/",
+      "schedule_note": "Refer to the official MPESB portal for verified rulebooks, exam schedules, and admit card releases.",
+      "is_active": true,
+      "display_order": 6
+    },
+    {
+      "id": "exam-mppsc-sse",
+      "name": "MPPSC State Service Examination",
+      "short_name": "MPPSC SSE",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Madhya Pradesh Public Service Commission (MPPSC)",
+      "level": "State",
+      "description": "State civil services recruitment examination for administrative, police, and gazetted officer cadres in Madhya Pradesh.",
+      "official_portal_url": "https://mppsc.mp.gov.in",
+      "schedule_note": "Refer to the official MPPSC website for verified advertisements and examination schedules.",
+      "is_active": true,
+      "display_order": 7
+    },
+    {
+      "id": "exam-rrb-ntpc",
+      "name": "Indian Railways RRB Recruitment (NTPC / Technical / Group D)",
+      "short_name": "RRB Recruitment",
+      "category": "Government Recruitment",
+      "category_slug": "government-recruitment",
+      "conducting_body": "Railway Recruitment Boards (RRB)",
+      "level": "National",
+      "description": "Centralized employment examinations conducted by Indian Railways for Non-Technical Popular Categories, ALP, Technician, and Level-1 posts.",
+      "official_portal_url": "https://www.rrbapply.gov.in",
+      "schedule_note": "Refer to the official RRB application portal and regional RRB websites for verified CEN notifications.",
+      "is_active": true,
+      "display_order": 8
+    },
+    {
+      "id": "exam-ibps-po-clerk",
+      "name": "IBPS CRP PO / Clerk / RRB Examinations",
+      "short_name": "IBPS CRP",
+      "category": "Banking",
+      "category_slug": "banking",
+      "conducting_body": "Institute of Banking Personnel Selection (IBPS)",
+      "level": "National",
+      "description": "Common Recruitment Process for Probationary Officers, Clerks (CSA), Specialist Officers, and Regional Rural Bank officers.",
+      "official_portal_url": "https://www.ibps.in",
+      "schedule_note": "Refer to the official IBPS portal for verified annual calendar notices and application links.",
+      "is_active": true,
+      "display_order": 9
+    },
+    {
+      "id": "exam-sbi-po-clerk",
+      "name": "SBI Probationary Officer & Junior Associate",
+      "short_name": "SBI PO / Clerk",
+      "category": "Banking",
+      "category_slug": "banking",
+      "conducting_body": "State Bank of India (SBI)",
+      "level": "National",
+      "description": "Direct recruitment examinations conducted by State Bank of India for Probationary Officers and Clerical Cadre Junior Associates.",
+      "official_portal_url": "https://sbi.bank.in/web/careers/current-openings",
+      "schedule_note": "Refer to the official SBI Careers current-openings page for verified active notifications.",
+      "is_active": true,
+      "display_order": 10
+    },
+    {
+      "id": "exam-cuet-ug",
+      "name": "Common University Entrance Test (CUET UG / PG)",
+      "short_name": "CUET",
+      "category": "University Entrance",
+      "category_slug": "university-entrance",
+      "conducting_body": "National Testing Agency (NTA)",
+      "level": "National",
+      "description": "Single-window national entrance examination for undergraduate and postgraduate admissions in Central and participating universities.",
+      "official_portal_url": "https://cuet.nta.nic.in/",
+      "schedule_note": "Refer to the official NTA CUET portal for verified subject syllabi, participating universities, and application schedules.",
+      "is_active": true,
+      "display_order": 11
+    }
+  ]
+}
