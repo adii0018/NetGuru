@@ -33,9 +33,9 @@ const ACCENTS: Array<{
   desc: string;
   swatch: string;
 }> = [
+  { key: "sky", label: "Sky", desc: "Clear blue", swatch: "#38bdf8" },
   { key: "ember", label: "Ember", desc: "Warm orange", swatch: "#f1601f" },
   { key: "rose", label: "Rose", desc: "Pink and coral", swatch: "#e14b76" },
-  { key: "sky", label: "Sky", desc: "Clear blue", swatch: "#38bdf8" },
   { key: "jade", label: "Jade", desc: "Fresh green", swatch: "#10b981" },
   { key: "graphite", label: "Graphite", desc: "Monochrome", swatch: "#a1a1aa" },
 ];
@@ -119,9 +119,9 @@ export function Navbar() {
   });
 
   const [accent, setAccent] = useState<AccentKey>(() => {
-    if (typeof window === "undefined") return "ember";
+    if (typeof window === "undefined") return "sky";
     const saved = window.localStorage.getItem("netguru-accent") as AccentKey | null;
-    return saved && ACCENTS.some((a) => a.key === saved) ? saved : "ember";
+    return saved && ACCENTS.some((a) => a.key === saved) ? saved : "sky";
   });
 
   const [paletteOpen, setPaletteOpen] = useState(false);

@@ -53,8 +53,7 @@
   --accent-foreground: #111110;
 }
 
-/* 5 Accent Palettes: Ember (Default), Rose, Sky, Jade, Graphite */
-:root,
+/* 5 Accent Palettes: Sky Blue (Default), Ember, Rose, Jade, Graphite */
 [data-accent="ember"] {
   --accent: #f1601f;
   --accent-soft: #fdeee3;
@@ -85,6 +84,7 @@
   --field-spark: #ff6b98;
 }
 
+:root,
 [data-accent="sky"] {
   --accent: #38bdf8;
   --accent-soft: #e0f2fe;
