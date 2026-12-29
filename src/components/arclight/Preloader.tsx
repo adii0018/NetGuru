@@ -29,31 +29,23 @@ export function Preloader() {
   }, [startCycle]);
 
   useEffect(() => {
-    if (phase === "done") {
+    if (phase !== "playing") {
       document.body.style.overflow = "";
       return;
     }
 
     document.body.style.overflow = "hidden";
 
-    if (phase !== "playing") {
-      return;
-    }
-
     let rafId = 0;
     let exitTimer = 0;
-    let doneTimer = 0;
 
     if (prefersReduced) {
       if (filamentLeftRef.current) filamentLeftRef.current.style.transform = "scaleX(1)";
       if (filamentRightRef.current) filamentRightRef.current.style.transform = "scaleX(1)";
-      exitTimer = window.setTimeout(() => {
-        setPhase("exiting");
-        doneTimer = window.setTimeout(() => setPhase("done"), 300);
-      }, 250);
+      exitTimer = window.setTimeout(() => setPhase("exiting"), 250);
       return () => {
         clearTimeout(exitTimer);
-        clearTimeout(doneTimer);
+        document.body.style.overflow = "";
       };
     }
 
@@ -79,10 +71,7 @@ export function Preloader() {
       if (linear < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        exitTimer = window.setTimeout(() => {
-          setPhase("exiting");
-          doneTimer = window.setTimeout(() => setPhase("done"), 1100);
-        }, 180);
+        exitTimer = window.setTimeout(() => setPhase("exiting"), 180);
       }
     }
 
@@ -91,10 +80,18 @@ export function Preloader() {
     return () => {
       cancelAnimationFrame(rafId);
       clearTimeout(exitTimer);
-      clearTimeout(doneTimer);
       document.body.style.overflow = "";
     };
   }, [phase, runKey, prefersReduced]);
+
+  useEffect(() => {
+    if (phase !== "exiting") return;
+    const doneTimer = window.setTimeout(
+      () => setPhase("done"),
+      prefersReduced ? 300 : 1100
+    );
+    return () => clearTimeout(doneTimer);
+  }, [phase, prefersReduced]);
 
   if (phase === "done") {
     return null;

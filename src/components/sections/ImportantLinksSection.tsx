@@ -1,19 +1,12 @@
-import {
-  ArrowUpRight,
-  ExternalLink,
-  MessageCircle,
-  Phone,
-  Search,
-  ShieldCheck,
-  X,
-} from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { ExternalLink, MessageCircle, Phone, Search, ShieldCheck, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import Magnet from "@/components/Magnet";
+import {
+  ApertureAboutCard,
+  type AperturePalette,
+} from "@/components/services/ApertureAboutCard";
 import SplitText from "@/components/SplitText";
-import SpotlightCard from "@/components/SpotlightCard";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import {
   IMPORTANT_LINK_CATEGORIES,
   IMPORTANT_LINKS_DISCLAIMER_PREFIX,
@@ -21,12 +14,18 @@ import {
 } from "@/data/importantLinks";
 import { SHOP_DETAILS } from "@/lib/constants";
 
+const CARD_PALETTES: AperturePalette[] = ["rose", "mineral", "apricot"];
+const CARD_IMAGES = [
+  "/images/hero-desk.jpg",
+  "/images/workspace-study.jpg",
+  "/images/cta-banner.jpg",
+];
+
 interface ImportantLinksSectionProps {
   compactTop?: boolean;
 }
 
 export function ImportantLinksSection({ compactTop = false }: ImportantLinksSectionProps) {
-  const prefersReduced = useReducedMotion();
   const [filterQuery, setFilterQuery] = useState("");
 
   const normalizedQuery = filterQuery.trim().toLowerCase();
@@ -92,10 +91,10 @@ export function ImportantLinksSection({ compactTop = false }: ImportantLinksSect
               <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 id="important-links-filter"
-                type="search"
+                type="text"
                 value={filterQuery}
                 onChange={(e) => setFilterQuery(e.target.value)}
-                placeholder="Filter links (MPOnline, DAVV, Aadhaar, IRCTC...)"
+                placeholder="Filter portals (MPOnline, DAVV, Aadhaar...)"
                 className="h-11 w-full rounded-full border border-[var(--border)] bg-[var(--card)] pr-10 pl-11 text-sm text-[var(--foreground)] placeholder:text-[var(--muted-foreground)] transition-colors focus:border-[var(--accent)] focus:outline-none"
               />
               {filterQuery ? (
@@ -136,7 +135,7 @@ export function ImportantLinksSection({ compactTop = false }: ImportantLinksSect
           </span>
         </div>
 
-        {/* React Bits Spotlight Category Cards */}
+        {/* Aperture About Cards — Official Portal Directory */}
         {filteredCategories.length === 0 ? (
           <div className="mt-10 rounded-[26px] border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center">
             <p className="font-display text-lg font-bold text-[var(--foreground)]">
@@ -151,95 +150,19 @@ export function ImportantLinksSection({ compactTop = false }: ImportantLinksSect
             </button>
           </div>
         ) : (
-          <div className="mt-9 grid gap-6 lg:grid-cols-3">
+          <div className="mt-9 flex flex-col items-center justify-center gap-6 rounded-[26px] bg-[#eeede8] p-6 dark:bg-[#171715] md:flex-row md:items-start md:gap-[14px] lg:gap-5 lg:p-8">
             {filteredCategories.map((category, idx) => (
-              <motion.div
+              <ApertureAboutCard
                 key={category.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  duration: 0.45,
-                  delay: idx * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="flex"
-              >
-                <SpotlightCard
-                  theme="auto"
-                  spotlightColor={category.accentColor}
-                  intensity={0.22}
-                  spotlightSize={290}
-                  borderGlow={0.9}
-                  grain={0.14}
-                  className="group flex w-full flex-col justify-between rounded-[28px] !p-6 transition-transform duration-300 hover:-translate-y-1 sm:!p-7"
-                >
-                  <div>
-                    {/* Card Header */}
-                    <div className="flex items-start justify-between gap-3">
-                      <div
-                        className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-1)] transition-transform duration-300 group-hover:scale-105"
-                        style={{ color: category.accentColor }}
-                      >
-                        <ServiceIcon name={category.icon} className="h-5 w-5" />
-                      </div>
-
-                      <div className="flex items-center gap-2">
-                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-1)] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
-                          {category.links.length}{" "}
-                          {category.links.length === 1 ? "Link" : "Links"}
-                        </span>
-                        <span className="font-mono text-xs font-bold text-[var(--muted-foreground)]">
-                          {category.number}
-                        </span>
-                      </div>
-                    </div>
-
-                    <h3 className="mt-5 font-display text-xl font-bold tracking-[-0.02em] text-[var(--foreground)]">
-                      {category.title}
-                    </h3>
-                    <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
-                      {category.subtitle}
-                    </p>
-
-                    {/* Official External Links List */}
-                    <ul className="mt-5 space-y-2.5">
-                      {category.links.map((link) => (
-                        <li key={link.url}>
-                          <a
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group/link flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface-1)]/85 px-4 py-3 transition-all duration-200 hover:translate-x-1 hover:border-[var(--accent)]/60 hover:bg-[var(--card)] hover:shadow-sm"
-                          >
-                            <div className="min-w-0">
-                              <span className="block text-[13.5px] font-semibold leading-snug text-[var(--foreground)] transition-colors group-hover/link:text-[var(--accent-ink)]">
-                                {link.label}
-                              </span>
-                              <span className="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] text-[var(--muted-foreground)]">
-                                <span
-                                  aria-hidden="true"
-                                  className="inline-block h-1.5 w-1.5 rounded-full"
-                                  style={{ backgroundColor: category.accentColor }}
-                                />
-                                {link.domain}
-                              </span>
-                            </div>
-
-                            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-all duration-200 group-hover/link:border-[var(--accent)] group-hover/link:bg-[var(--accent)] group-hover/link:text-[var(--accent-foreground)]">
-                              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                            </span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <p className="mt-5 border-t border-[var(--border)] pt-3.5 font-mono text-[11px] text-[var(--muted-foreground)]">
-                    Opens official portal in a new tab
-                  </p>
-                </SpotlightCard>
-              </motion.div>
+                title={category.title}
+                byline={`${category.number} · ${category.badge}`}
+                bio={category.subtitle}
+                imageSrc={CARD_IMAGES[idx % CARD_IMAGES.length]}
+                imageAlt={category.title}
+                palette={CARD_PALETTES[idx % CARD_PALETTES.length]}
+                links={category.links}
+                forceExpanded={Boolean(normalizedQuery)}
+              />
             ))}
           </div>
         )}

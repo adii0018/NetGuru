@@ -54,6 +54,22 @@
 }
 
 /* 5 Accent Palettes: Sky Blue (Default), Ember, Rose, Jade, Graphite */
+:root,
+[data-accent="sky"] {
+  --accent: #38bdf8;
+  --accent-soft: #e0f2fe;
+  --accent-ink: #0369a1;
+  --ring: #0ea5e9;
+  --glow-core: #e0f7ff;
+  --glow-warm: #7dd3fc;
+  --glow-mid: #0ea5e9;
+  --glow-deep: #0c4a6e;
+  --field-warm: #bae6fd;
+  --field-mid: #7dd3fc;
+  --field-deep: #0284c7;
+  --field-spark: #38bdf8;
+}
+
 [data-accent="ember"] {
   --accent: #f1601f;
   --accent-soft: #fdeee3;
@@ -82,22 +98,6 @@
   --field-mid: #ff9eb9;
   --field-deep: #e14b76;
   --field-spark: #ff6b98;
-}
-
-:root,
-[data-accent="sky"] {
-  --accent: #38bdf8;
-  --accent-soft: #e0f2fe;
-  --accent-ink: #0369a1;
-  --ring: #0ea5e9;
-  --glow-core: #e0f7ff;
-  --glow-warm: #7dd3fc;
-  --glow-mid: #0ea5e9;
-  --glow-deep: #0c4a6e;
-  --field-warm: #bae6fd;
-  --field-mid: #7dd3fc;
-  --field-deep: #0284c7;
-  --field-spark: #38bdf8;
 }
 
 [data-accent="jade"] {
@@ -219,6 +219,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   html,
@@ -226,7 +227,6 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
