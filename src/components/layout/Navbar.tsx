@@ -22,8 +22,8 @@ type AccentKey = "ember" | "rose" | "sky" | "jade" | "graphite";
 type ThemeMode = "dark" | "light";
 
 const NAV_LINKS = [
-  { label: "Services", to: "/services", index: "01" },
-  { label: "About", to: "/about", index: "02" },
+  { label: "About", to: "/about", index: "01" },
+  { label: "Services", to: "/services", index: "02" },
   { label: "Contact", to: "/contact", index: "03" },
 ];
 
@@ -285,7 +285,7 @@ export function Navbar() {
               <span>NetGuru</span>
             </Link>
 
-            {/* Desktop Links: Services, About, Contact */}
+            {/* Desktop Links: About, Services, Contact */}
             <div className="hidden items-center gap-1 sm:flex">
               {NAV_LINKS.map((item) => {
                 const isActive = pathname.startsWith(item.to);

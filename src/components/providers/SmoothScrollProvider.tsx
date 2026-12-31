@@ -2,16 +2,18 @@ import { ReactLenis } from "lenis/react";
 import { MotionConfig } from "motion/react";
 import type { ReactNode } from "react";
 
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useDevicePerformance } from "@/hooks/useDevicePerformance";
 
 interface SmoothScrollProviderProps {
   children: ReactNode;
 }
 
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
-  const prefersReduced = useReducedMotion();
+  const { prefersReducedMotion, isCoarsePointer, isLowEnd } =
+    useDevicePerformance();
 
-  if (prefersReduced) {
+  // Keep native scroll inertia on touchscreens and low-tier hardware for 60fps responsiveness
+  if (prefersReducedMotion || isCoarsePointer || isLowEnd) {
     return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
   }
 

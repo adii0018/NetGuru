@@ -242,6 +242,10 @@
   }
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Smooth Circular Ripple View-Transition for Theme & Accent Toggles */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -310,6 +314,13 @@
   animation: 1.2s ease-in-out infinite typing;
 }
 
+@media (pointer: coarse) {
+  .ng-preloader-bloom,
+  .ng-preloader-bloom-warm {
+    filter: blur(14px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-marquee-vertical,
@@ -371,55 +382,55 @@
 
 .ng-preloader-stage.is-exiting {
   transform: translate3d(0, -102%, 0);
-  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
   pointer-events: none;
 }
 
 .ng-preloader-curtain-under.is-exiting {
   transform: translate3d(0, -102%, 0);
-  transition: transform 1s cubic-bezier(0.76, 0, 0.24, 1) 0.1s;
+  transition: transform 0.78s cubic-bezier(0.76, 0, 0.24, 1) 0.08s;
   pointer-events: none;
 }
 
 .ng-preloader-bloom {
   position: absolute;
-  width: min(62vw, 540px);
-  height: min(62vw, 540px);
+  width: min(56vw, 480px);
+  height: min(56vw, 480px);
   border-radius: 50%;
   background: radial-gradient(
     circle at 48% 52%,
-    color-mix(in srgb, var(--glow-mid) 28%, transparent) 0%,
-    color-mix(in srgb, var(--glow-deep) 14%, transparent) 44%,
+    color-mix(in srgb, var(--glow-mid) 24%, transparent) 0%,
+    color-mix(in srgb, var(--glow-deep) 12%, transparent) 44%,
     transparent 74%
   );
-  filter: blur(46px);
+  filter: blur(28px);
   opacity: 0;
-  transform: scale(0.76);
+  transform: scale(0.8);
   pointer-events: none;
 }
 
 .ng-preloader-bloom-warm {
   position: absolute;
-  width: min(38vw, 320px);
-  height: min(38vw, 320px);
+  width: min(34vw, 280px);
+  height: min(34vw, 280px);
   border-radius: 50%;
-  transform: translate(12%, -18%) scale(0.72);
+  transform: translate(12%, -18%) scale(0.8);
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--glow-warm) 22%, transparent) 0%,
+    color-mix(in srgb, var(--glow-warm) 18%, transparent) 0%,
     transparent 75%
   );
-  filter: blur(44px);
+  filter: blur(24px);
   opacity: 0;
   pointer-events: none;
 }
 
 .ng-preloader-stage.is-playing .ng-preloader-bloom {
-  animation: ngBloomPrimary 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ngBloomPrimary 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-preloader-bloom-warm {
-  animation: ngBloomWarm 2s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  animation: ngBloomWarm 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
 }
 
 @keyframes ngBloomPrimary {
@@ -436,28 +447,32 @@
 
 .ng-preloader-rig {
   opacity: 0;
-  transform: translate3d(0, 14px, -24px) rotateX(6deg) scale(0.94);
+  transform: translate3d(0, 12px, 0) scale(0.95);
   will-change: transform, opacity;
-  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.28));
 }
 
 .ng-preloader-stage.is-playing .ng-preloader-rig {
-  animation: ngLogoSettle 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.06s forwards;
+  animation: ngLogoSettle 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.04s forwards;
 }
 
 @keyframes ngLogoSettle {
-  0% { opacity: 0; transform: translate3d(0, 16px, -28px) rotateX(8deg) scale(0.93); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.95); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 .ng-mask-n-rect {
+  transform-box: fill-box;
   transform-origin: left bottom;
   transform: translateY(105%);
+  will-change: transform;
 }
 
 .ng-mask-g-rect {
+  transform-box: fill-box;
   transform-origin: center center;
   transform: translateX(-105%);
+  will-change: transform;
 }
 
 .ng-ribbon-path {
@@ -486,27 +501,27 @@
 }
 
 .ng-preloader-stage.is-playing .ng-mask-n-rect {
-  animation: ngMaskUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+  animation: ngMaskUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-mask-g-rect {
-  animation: ngMaskRight 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards;
+  animation: ngMaskRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-ribbon-path {
-  animation: ngRevealRibbon 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.6s forwards;
+  animation: ngRevealRibbon 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-crown-path {
-  animation: ngRevealCrown 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards;
+  animation: ngRevealCrown 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-eye-path {
-  animation: ngRevealEye 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.86s forwards;
+  animation: ngRevealEye 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
 }
 
 .ng-preloader-stage.is-playing .ng-sheen-bar {
-  animation: ngSweepSheen 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+  animation: ngSweepSheen 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.62s forwards;
 }
 
 @keyframes ngMaskUp {
@@ -546,7 +561,7 @@
 }
 
 .ng-preloader-stage.is-playing .ng-char {
-  animation: ngCharUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: ngCharUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes ngCharUp {
@@ -554,27 +569,10 @@
   100% { opacity: 1; transform: translate3d(0, 0%, 0); }
 }
 
-.ng-filament-shimmer {
-  animation: ngFilamentShimmer 1.7s ease-in-out 0.25s infinite;
-}
-
-@keyframes ngFilamentShimmer {
-  0% { transform: translateX(-100%); opacity: 0; }
-  25% { opacity: 0.75; }
-  75% { opacity: 0.75; }
-  100% { transform: translateX(100%); opacity: 0; }
-}
-
-.ng-filament-node {
-  animation: ngDiamondPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@keyframes ngDiamondPulse {
-  0%, 100% {
-    transform: translate(-50%, -50%) rotate(45deg) scale(0.85);
-  }
-  50% {
-    transform: translate(-50%, -50%) rotate(45deg) scale(1.18);
+@media (pointer: coarse) {
+  .ng-preloader-bloom,
+  .ng-preloader-bloom-warm {
+    filter: blur(14px);
   }
 }
 
@@ -590,9 +588,7 @@
   .ng-sheen-bar,
   .ng-char,
   .ng-preloader-bloom,
-  .ng-preloader-bloom-warm,
-  .ng-filament-shimmer,
-  .ng-filament-node {
+  .ng-preloader-bloom-warm {
     animation: none !important;
     transition-duration: 0.15s !important;
   }

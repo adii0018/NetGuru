@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { Preloader } from "@/components/arclight/Preloader";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { HomePage } from "@/pages/HomePage";
@@ -46,23 +47,25 @@ function RouteFallback() {
 
 function MainContent() {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
+  const isFullBleedHero = pathname === "/" || pathname === "/about";
 
   return (
-    <main id="main-content" className={isHome ? "flex-1" : "flex-1 pt-12"}>
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/services" element={<ServicesPage />} />
-          <Route path="/services/*" element={<ServicesPage />} />
-          <Route path="/important-links" element={<ImportantLinksPage />} />
-          <Route path="/government-forms" element={<GovernmentFormsPage />} />
-          <Route path="/entrance-exams" element={<EntranceExamsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<HomePage />} />
-        </Routes>
-      </Suspense>
+    <main id="main-content" className={isFullBleedHero ? "flex-1" : "flex-1 pt-12"}>
+      <RouteErrorBoundary>
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/*" element={<ServicesPage />} />
+            <Route path="/important-links" element={<ImportantLinksPage />} />
+            <Route path="/government-forms" element={<GovernmentFormsPage />} />
+            <Route path="/entrance-exams" element={<EntranceExamsPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<HomePage />} />
+          </Routes>
+        </Suspense>
+      </RouteErrorBoundary>
     </main>
   );
 }

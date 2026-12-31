@@ -70,7 +70,7 @@ function StickyOverlapCard({
     <li className={cn("lg:sticky", topClass, zClass)}>
       <motion.article
         style={{ scale }}
-        className="relative grid min-h-[420px] origin-top overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--card)] shadow-[0_20px_50px_-20px_rgba(18,22,32,0.12),0_4px_14px_-4px_rgba(18,22,32,0.06)] will-change-transform dark:shadow-[0_28px_72px_-26px_rgba(0,0,0,0.65)] lg:grid-cols-12"
+        className="relative grid min-h-[420px] min-w-0 origin-top overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--card)] shadow-[0_20px_50px_-20px_rgba(18,22,32,0.12),0_4px_14px_-4px_rgba(18,22,32,0.06)] will-change-transform dark:shadow-[0_28px_72px_-26px_rgba(0,0,0,0.65)] lg:grid-cols-12"
       >
         <motion.div
           aria-hidden="true"
@@ -167,7 +167,7 @@ export function WorkflowStepsSection() {
           topClass="lg:top-20"
           zClass="z-10"
         >
-          <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between p-5 sm:p-10 lg:col-span-5">
             <div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--muted)] font-mono text-xs font-medium text-[var(--muted-foreground)]">
                 01
@@ -197,14 +197,14 @@ export function WorkflowStepsSection() {
             </ul>
           </div>
 
-          <div className="p-4 sm:p-6 lg:col-span-7">
-            <div className="relative flex h-full min-h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-4 sm:p-8">
+          <div className="min-w-0 p-3 sm:p-6 lg:col-span-7">
+            <div className="relative flex h-full min-h-[340px] min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-3 sm:p-8">
               <div
                 aria-hidden="true"
                 className="arc-grid-field pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]"
               />
 
-              <div className="relative z-10 w-full max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
+              <div className="relative z-10 w-full min-w-0 max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] sm:p-5 dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                     Document Intake
@@ -226,16 +226,16 @@ export function WorkflowStepsSection() {
                         type="button"
                         onClick={() => toggleSingleDoc(doc.id)}
                         className={cn(
-                          "flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition-colors duration-200",
+                          "flex w-full min-w-0 items-center justify-between gap-2 rounded-xl border px-2.5 py-2.5 text-left text-xs transition-colors duration-200 sm:px-3",
                           isDone
                             ? "border-[var(--accent)]/40 bg-[var(--accent)]/8"
                             : "border-[var(--border)] bg-[var(--muted)]/60 hover:border-[var(--foreground)]/20"
                         )}
                       >
-                        <span className="flex items-center gap-2.5 font-medium text-[var(--foreground)]">
+                        <span className="flex min-w-0 items-center gap-2 font-medium text-[var(--foreground)] sm:gap-2.5">
                           <span
                             className={cn(
-                              "flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[9.5px] transition-colors",
+                              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[9.5px] transition-colors",
                               isDone
                                 ? "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-foreground)]"
                                 : "border-[var(--border)] bg-[var(--card)] text-[var(--accent)]"
@@ -243,9 +243,9 @@ export function WorkflowStepsSection() {
                           >
                             {isDone ? <Check className="h-3 w-3 stroke-[2.5]" /> : doc.initials}
                           </span>
-                          <span>{doc.name}</span>
+                          <span className="truncate">{doc.name}</span>
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--muted-foreground)]">
+                        <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-[var(--muted-foreground)]">
                           <FileText className="h-3 w-3 opacity-60" />
                           {doc.tag}
                         </span>
@@ -254,14 +254,14 @@ export function WorkflowStepsSection() {
                   })}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2">
-                  <span className="truncate font-mono text-[11px] text-[var(--muted-foreground)]">
+                <div className="mt-4 flex min-w-0 items-center justify-between gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 px-2.5 py-2 sm:px-3">
+                  <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--muted-foreground)]">
                     netguru.desk/checklist/mp-online
                   </span>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-medium text-[var(--foreground)] transition-colors duration-200 hover:border-[var(--accent)]"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-[11px] font-medium text-[var(--foreground)] transition-colors duration-200 hover:border-[var(--accent)] sm:px-2.5"
                   >
                     <Copy className="h-3 w-3" />
                     <span>{copied ? "Copied" : "Copy link"}</span>
@@ -272,7 +272,7 @@ export function WorkflowStepsSection() {
                   type="button"
                   onClick={toggleAllDocs}
                   className={cn(
-                    "mt-3 flex h-9 w-full items-center justify-center rounded-xl text-xs font-medium transition-all active:scale-[0.99]",
+                    "mt-3 flex min-h-9 w-full items-center justify-center rounded-xl px-3 py-2 text-center text-xs leading-snug font-medium transition-all active:scale-[0.99]",
                     allDocsVerified
                       ? "border border-[var(--accent)]/40 bg-[var(--accent)]/15 text-[var(--foreground)]"
                       : "bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
@@ -296,7 +296,7 @@ export function WorkflowStepsSection() {
           topClass="lg:top-24"
           zClass="z-20"
         >
-          <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between p-5 sm:p-10 lg:col-span-5">
             <div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--muted)] font-mono text-xs font-medium text-[var(--muted-foreground)]">
                 02
@@ -326,14 +326,14 @@ export function WorkflowStepsSection() {
             </ul>
           </div>
 
-          <div className="p-4 sm:p-6 lg:col-span-7">
-            <div className="relative flex h-full min-h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-4 sm:p-8">
+          <div className="min-w-0 p-3 sm:p-6 lg:col-span-7">
+            <div className="relative flex h-full min-h-[340px] min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-3 sm:p-8">
               <div
                 aria-hidden="true"
                 className="arc-grid-field pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]"
               />
 
-              <div className="relative z-10 w-full max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
+              <div className="relative z-10 w-full min-w-0 max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] sm:p-5 dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                     Portal Queue
@@ -401,7 +401,7 @@ export function WorkflowStepsSection() {
           topClass="lg:top-28"
           zClass="z-30"
         >
-          <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-5">
+          <div className="flex min-w-0 flex-col justify-between p-5 sm:p-10 lg:col-span-5">
             <div>
               <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--muted)] font-mono text-xs font-medium text-[var(--muted-foreground)]">
                 03
@@ -431,14 +431,14 @@ export function WorkflowStepsSection() {
             </ul>
           </div>
 
-          <div className="p-4 sm:p-6 lg:col-span-7">
-            <div className="relative flex h-full min-h-[340px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-4 sm:p-8">
+          <div className="min-w-0 p-3 sm:p-6 lg:col-span-7">
+            <div className="relative flex h-full min-h-[340px] min-w-0 items-center justify-center overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--field-base)] p-3 sm:p-8">
               <div
                 aria-hidden="true"
                 className="arc-grid-field pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]"
               />
 
-              <div className="relative z-10 w-full max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
+              <div className="relative z-10 w-full min-w-0 max-w-[410px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3.5 shadow-[0_16px_40px_-16px_rgba(18,22,32,0.14)] sm:p-5 dark:shadow-[0_26px_60px_-20px_rgba(0,0,0,0.65)]">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/35 bg-[var(--accent)]/12 px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent-ink)] dark:text-[var(--accent)]">
                     <CheckCircle2 className="h-3 w-3" />

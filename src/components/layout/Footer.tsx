@@ -10,10 +10,18 @@ import {
   Star,
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type MouseEvent, useEffect, useState } from "react";
+import { lazy, Suspense, type MouseEvent, useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
+const JellyPetMascot = lazy(() =>
+  import("@/components/contact/JellyPetMascot").then((m) => ({
+    default: m.JellyPetMascot,
+  }))
+);
+
 import { NetGuruArcMark } from "@/components/layout/Navbar";
+import { RouteErrorBoundary } from "@/components/layout/RouteErrorBoundary";
+import { useDevicePerformance } from "@/hooks/useDevicePerformance";
 import { openCommandPalette } from "@/lib/command";
 import { SHOP_DETAILS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -140,10 +148,13 @@ export function Footer() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const prefersReduced = useReducedMotion();
+  const { isUltraLowEnd } = useDevicePerformance();
 
+  const footerRef = useRef<HTMLElement>(null);
   const [copiedAddress, setCopiedAddress] = useState(false);
   const [watermarkHovered, setWatermarkHovered] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [shouldLoadJelly, setShouldLoadJelly] = useState(false);
   const [magOffset, setMagOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -152,6 +163,24 @@ export function Footer() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (shouldLoadJelly) return;
+    const footerEl = footerRef.current;
+    if (!footerEl) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadJelly(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+    observer.observe(footerEl);
+    return () => observer.disconnect();
+  }, [shouldLoadJelly]);
 
   function handleHashNav(hash: string) {
     if (pathname !== "/") {
@@ -205,6 +234,7 @@ export function Footer() {
       </AnimatePresence>
 
       <footer
+        ref={footerRef}
         aria-label="NetGuru Footer"
         className="relative mt-6 overflow-hidden border-t border-[var(--border)] bg-[var(--background)] pt-[clamp(44px,6vw,76px)] pb-[max(1.75rem,env(safe-area-inset-bottom,1.75rem))] text-[var(--foreground)] sm:mt-10"
       >
@@ -413,31 +443,41 @@ export function Footer() {
             </nav>
           </div>
 
-          {/* 3. Giant Outlined Interactive Watermark — Keep NetGuru unchanged */}
-          <motion.div
-            initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            onMouseEnter={() => setWatermarkHovered(true)}
-            onMouseLeave={() => setWatermarkHovered(false)}
-            className="mt-[clamp(28px,4vw,48px)] cursor-default select-none pt-3 pb-1.5 text-center"
-          >
-            <div
-              aria-hidden="true"
-              style={{
-                color: watermarkHovered
-                  ? "var(--accent)"
-                  : "color-mix(in srgb, var(--accent) 14%, transparent)",
-                WebkitTextStrokeWidth: watermarkHovered ? "1.6px" : "1.4px",
-                WebkitTextStrokeColor: "var(--accent)",
-                opacity: watermarkHovered ? 0.96 : 0.56,
-              }}
-              className="text-[clamp(3.4rem,16vw,13.5rem)] font-semibold leading-[0.85] tracking-[-0.045em] transition-all duration-300"
+          {/* 3. Giant Outlined Interactive Watermark + Scoped Jelly Stage */}
+          <div className="relative mt-[clamp(28px,4vw,48px)] min-h-[168px] py-6 text-center sm:min-h-[240px] sm:py-8">
+            <motion.div
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: "some" }}
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              onMouseEnter={() => setWatermarkHovered(true)}
+              onMouseLeave={() => setWatermarkHovered(false)}
+              className="cursor-default select-none"
             >
-              NetGuru
-            </div>
-          </motion.div>
+              <div
+                aria-hidden="true"
+                style={{
+                  color: watermarkHovered
+                    ? "var(--accent)"
+                    : "color-mix(in srgb, var(--accent) 14%, transparent)",
+                  WebkitTextStrokeWidth: watermarkHovered ? "1.6px" : "1.4px",
+                  WebkitTextStrokeColor: "var(--accent)",
+                  opacity: watermarkHovered ? 0.96 : 0.56,
+                }}
+                className="text-[clamp(3.4rem,16vw,13.5rem)] font-semibold leading-[0.85] tracking-[-0.045em] transition-all duration-300"
+              >
+                NetGuru
+              </div>
+            </motion.div>
+
+            {shouldLoadJelly && !isUltraLowEnd ? (
+              <RouteErrorBoundary silent>
+                <Suspense fallback={null}>
+                  <JellyPetMascot />
+                </Suspense>
+              </RouteErrorBoundary>
+            ) : null}
+          </div>
 
           {/* 4. Bottom Legal & Disclaimer Bar */}
           <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4.5 gap-y-2 border-t border-[var(--border)] pt-4.5 font-mono text-[0.74rem] text-[var(--muted-foreground)]">

@@ -1,7 +1,6 @@
 import { useSearchParams } from "react-router-dom";
 
 import { ArclightHero } from "@/components/arclight/ArclightHero";
-import { ContactFaqSection } from "@/components/sections/ContactFaqSection";
 import { FAQAccordion } from "@/components/sections/FAQAccordion";
 import { usePageTitle } from "@/lib/metadata";
 
@@ -17,10 +16,11 @@ export function ContactPage() {
   return (
     <>
       <div className="-mt-12">
-        <ArclightHero />
+        <ArclightHero initialService={initialService} />
       </div>
-      <ContactFaqSection initialService={initialService} />
-      <FAQAccordion />
+      <div id="faq">
+        <FAQAccordion />
+      </div>
     </>
   );
 }

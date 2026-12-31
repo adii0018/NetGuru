@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-
-import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useDevicePerformance } from "@/hooks/useDevicePerformance";
 import { cn } from "@/lib/utils";
 
 interface GlowFieldCanvasProps {
@@ -70,7 +69,9 @@ export function GlowFieldCanvas({
   className,
 }: GlowFieldCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const prefersReduced = useReducedMotion();
+  const { prefersReducedMotion: prefersReduced, isLowEnd, isCoarsePointer } =
+    useDevicePerformance();
+  const staticMode = prefersReduced || isLowEnd || isCoarsePointer;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -284,7 +285,7 @@ export function GlowFieldCanvas({
     }
 
     function tick(now: number) {
-      if (!isInView || !isTabVisible || prefersReduced) {
+      if (!isInView || !isTabVisible || staticMode) {
         rafId = 0;
         return;
       }
@@ -299,7 +300,7 @@ export function GlowFieldCanvas({
     }
 
     function startLoop() {
-      if (!prefersReduced && isInView && isTabVisible && !rafId) {
+      if (!staticMode && isInView && isTabVisible && !rafId) {
         rafId = requestAnimationFrame(tick);
       }
     }
@@ -345,12 +346,14 @@ export function GlowFieldCanvas({
     });
     window.addEventListener("netguru:theme-changed", syncColorsNow);
 
-    if (interactive && !prefersReduced) {
+    if (interactive && !staticMode) {
       window.addEventListener("pointermove", handlePointerMove, { passive: true });
       document.documentElement.addEventListener("pointerleave", handleWindowLeave);
     }
 
-    startLoop();
+    if (!staticMode) {
+      startLoop();
+    }
 
     return () => {
       stopLoop();
@@ -362,7 +365,7 @@ export function GlowFieldCanvas({
       window.removeEventListener("pointermove", handlePointerMove);
       document.documentElement.removeEventListener("pointerleave", handleWindowLeave);
     };
-  }, [interactive, prefersReduced, variant]);
+  }, [interactive, prefersReduced, staticMode, variant]);
 
   return (
     <canvas

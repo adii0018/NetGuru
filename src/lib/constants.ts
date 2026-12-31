@@ -48,12 +48,17 @@ export const SHOP_DETAILS = {
   ],
 } as const;
 
+const runtimeOrigin =
+  typeof window !== "undefined" && window.location?.origin
+    ? window.location.origin
+    : "http://localhost:5173";
+
 export const SITE_CONFIG = {
   name: "NetGuru",
   fullName: SHOP_DETAILS.englishName,
   tagline: SHOP_DETAILS.tagline,
   description: SHOP_DETAILS.tagline,
-  siteUrl: normalizeBaseUrl(envSiteUrl, "http://localhost:5173"),
+  siteUrl: normalizeBaseUrl(envSiteUrl, runtimeOrigin),
   apiBaseUrl: envApiUrl.trim().replace(/\/+$/, ""),
   apiV1Prefix: "/api/v1",
 } as const;

@@ -5,22 +5,19 @@ import { REPLAY_PRELOADER_EVENT } from "@/lib/command";
 import { cn } from "@/lib/utils";
 
 const LETTERS = ["N", "E", "T", "G", "U", "R", "U"] as const;
-const DURATION_MS = 2350;
+const DURATION_MS = 1350;
 
 export function Preloader() {
   const prefersReduced = useReducedMotion();
   const [phase, setPhase] = useState<"playing" | "exiting" | "done">("playing");
   const [runKey, setRunKey] = useState(0);
-  const [percent, setPercent] = useState(0);
 
-  const filamentLeftRef = useRef<HTMLDivElement>(null);
-  const filamentRightRef = useRef<HTMLDivElement>(null);
+  const percentRef = useRef<HTMLSpanElement>(null);
 
   const startCycle = useCallback(() => {
     setPhase("playing");
-    setPercent(prefersReduced ? 100 : 0);
     setRunKey((k) => k + 1);
-  }, [prefersReduced]);
+  }, []);
 
   useEffect(() => {
     const onReplay = () => startCycle();
@@ -40,9 +37,8 @@ export function Preloader() {
     let exitTimer = 0;
 
     if (prefersReduced) {
-      if (filamentLeftRef.current) filamentLeftRef.current.style.transform = "scaleX(1)";
-      if (filamentRightRef.current) filamentRightRef.current.style.transform = "scaleX(1)";
-      exitTimer = window.setTimeout(() => setPhase("exiting"), 250);
+      if (percentRef.current) percentRef.current.textContent = "100%";
+      exitTimer = window.setTimeout(() => setPhase("exiting"), 200);
       return () => {
         clearTimeout(exitTimer);
         document.body.style.overflow = "";
@@ -50,6 +46,7 @@ export function Preloader() {
     }
 
     const startTime = performance.now();
+    let lastPct = -1;
 
     function easeOutStudio(t: number) {
       return 1 - Math.pow(1 - t, 3.4);
@@ -60,18 +57,18 @@ export function Preloader() {
       const linear = Math.min(elapsed / DURATION_MS, 1);
       const eased = easeOutStudio(linear);
 
-      if (filamentLeftRef.current) {
-        filamentLeftRef.current.style.transform = `scaleX(${eased.toFixed(4)})`;
+      const nextPct = Math.round(eased * 100);
+      if (nextPct !== lastPct) {
+        lastPct = nextPct;
+        if (percentRef.current) {
+          percentRef.current.textContent = `${nextPct}%`;
+        }
       }
-      if (filamentRightRef.current) {
-        filamentRightRef.current.style.transform = `scaleX(${eased.toFixed(4)})`;
-      }
-      setPercent(Math.round(eased * 100));
 
       if (linear < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        exitTimer = window.setTimeout(() => setPhase("exiting"), 180);
+        exitTimer = window.setTimeout(() => setPhase("exiting"), 120);
       }
     }
 
@@ -88,7 +85,7 @@ export function Preloader() {
     if (phase !== "exiting") return;
     const doneTimer = window.setTimeout(
       () => setPhase("done"),
-      prefersReduced ? 300 : 1100
+      prefersReduced ? 220 : 820
     );
     return () => clearTimeout(doneTimer);
   }, [phase, prefersReduced]);
@@ -280,7 +277,7 @@ export function Preloader() {
                 <span key={`${char}-${idx}`} className="inline-block overflow-hidden py-[0.08em]">
                   <span
                     className="ng-char"
-                    style={{ animationDelay: `${0.72 + idx * 0.055}s` }}
+                    style={{ animationDelay: `${0.36 + idx * 0.045}s` }}
                   >
                     {char}
                   </span>
@@ -289,67 +286,11 @@ export function Preloader() {
             </div>
           </div>
 
-          {/* Center-Out Energy Filament Loader */}
-          <div className="mt-7 flex w-full max-w-[440px] flex-col items-center gap-3.5 px-2">
-            <div className="relative flex h-7 w-full items-center justify-center" aria-hidden="true">
-              {/* Precision Ruler Ticks */}
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-between">
-                {Array.from({ length: 25 }).map((_, i) => (
-                  <span
-                    key={i}
-                    className={cn(
-                      "block w-px rounded-full",
-                      i % 5 === 0
-                        ? "h-2.5 bg-[var(--foreground)]/25"
-                        : "h-1.5 bg-[var(--foreground)]/12"
-                    )}
-                  />
-                ))}
-              </div>
-
-              {/* Dual-Wing Track */}
-              <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-[var(--border)]">
-                <div
-                  ref={filamentLeftRef}
-                  className="absolute inset-y-0 left-0 w-1/2 origin-right scale-x-0"
-                  style={{
-                    background:
-                      "linear-gradient(270deg, var(--glow-warm) 0%, var(--accent) 28%, var(--glow-deep) 74%, transparent 100%)",
-                  }}
-                />
-                <div
-                  ref={filamentRightRef}
-                  className="absolute inset-y-0 right-0 w-1/2 origin-left scale-x-0"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, var(--glow-warm) 0%, var(--accent) 28%, var(--glow-deep) 74%, transparent 100%)",
-                  }}
-                />
-                <div
-                  className="ng-filament-shimmer pointer-events-none absolute inset-0 opacity-0"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.75) 50%, transparent 100%)",
-                  }}
-                />
-              </div>
-
-              {/* Center Diamond Pulse Node */}
-              <div
-                className="ng-filament-node absolute top-1/2 left-1/2 z-10 h-2.5 w-2.5 border border-[var(--background)]"
-                style={{
-                  background:
-                    "linear-gradient(135deg, var(--glow-core) 0%, var(--accent) 60%, var(--glow-deep) 100%)",
-                  boxShadow: "0 0 14px var(--accent)",
-                }}
-              />
-            </div>
-
-            <div className="flex w-full items-center justify-center font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              <span className="font-medium tabular-nums text-[var(--foreground)]">
-                {percent}%
-              </span>
-            </div>
+          {/* Minimal Percentage Readout */}
+          <div className="mt-5 flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+            <span ref={percentRef} className="font-medium tabular-nums text-[var(--foreground)]">
+              {prefersReduced ? "100%" : "0%"}
+            </span>
           </div>
         </div>
       </div>
